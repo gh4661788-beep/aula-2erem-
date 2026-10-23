@@ -1,3 +1,4 @@
+const nomelanchonete= lanchetech
 let catalogoprodutos=[]
 let continuarcadastro = true;
 do{
@@ -16,4 +17,9 @@ do{
 continuarcadastro=resposta.toLocaleLowerCase()=== "s";
 }while(continuarcadastro)
     console.log(catalogoprodutos);
-    
+
+    function montartextocardapio(){
+        let textocardapio= `===cardapio${nomelanchonete.touppercase()}===\n\n`
+    }
+
+
