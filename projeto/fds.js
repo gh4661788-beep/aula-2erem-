@@ -1,30 +1,61 @@
 const nomeLanchonete = "LancheTech";
 let catalogoProdutos = [];
-// ============================================================================
-// 1. FUNÇÕES AUXILIARES E MODULARES
-// ============================================================================
-// Formata valores numéricos para o padrão de moeda R$ 00.00
+let listaDePedidos=[];
 function formatarMoeda(valor) {
   return `R$ ${valor.toFixed(2)}`;
 }
 
-// Desafio B: Busca manual no catálogo usando for...of (sem .find)
+
 function buscarProdutoPorId(idProduto) {
   for (let produto of catalogoProdutos) {
     if (produto.id === idProduto) {
-      return produto; // Retorna o objeto encontrado
+      return produto;
     }
   }
-  return null; // Retorna nulo se não encontrar
+  return null;
 }
-
-// RF04.3: Calcula o subtotal individual de um produto
 function calcularSubtotalItem(preco, quantidade) {
   return preco * quantidade;
 }
-// ============================================================================
-// 2. CADASTRO DE PRODUTOS NO CATÁLOGO (do...while)
-// ============================================================================
+function calculardesconto(Subtotal){
+if(Subtotal>=100){
+    return Subtotal * 0.10
+}else if(Subtotal>=50){
+    return Subtotal*0.05
+}else{
+    return 0
+}
+function calculartotalfinal(Subtotal,taxaEmbalagem){
+    let valordesconto=calculardesconto(Subtotal)
+    let totalcomdesconto=Subtotal-valordesconto+taxaEmbalagem
+    return totalcomdesconto;
+}
+}
+function calculartotalpedido(){
+    let subtotalacumulado = 0;
+    for(let item of itens){
+        let produto=buscarProdutoPorId(item.idProduto,listacatalogo);
+        if(prduto!==null){
+            let subtotalItem=calcularSubtotalItem(produto.preco, item.quantidade);
+            subtotalacumulado=subtotalacumulado+subtotalItem;
+        }
+    }
+    return subtotalacumulado;
+}
+function gerarresumopedido(pedido,listacatalogo,taxaEmbalagem){
+let Subtotal= calculartotalpedido(pedido.itens,listacatalogo);
+let desconto= calculardesconto(Subtotal)
+let totalfinal=calculartotalfinal(Subtotal,taxaEmbalagem);
+let linhasDosItens="";
+for (let item of pedido.itens){
+    let produto=buscarProdutoPorId(item.idProduto,listacatalogo);
+    if(produto!==nul){
+        let subtotalItem=calcularSubtotalItem(produto.preco,item.quantidade);
+        linhasDosItens=linhasDosItens+`${produto.nome} x ${item.quantidade}:${formatarMoeda(subtotalItem)}\n;`
+    
+            }
+}
+}
 function cadastrarProdutos() {
   alert(
     `Bem-vindo à ${nomeLanchonete}!\nVamos iniciar o cadastro dos produtos no cardápio.`,
@@ -50,9 +81,7 @@ function cadastrarProdutos() {
       resposta.toLowerCase() === "s" || resposta.toLowerCase() === "sim";
   } while (continuarCadastro);
 }
-// ============================================================================
-// 3. EXIBIÇÃO DO CARDÁPIO (Desafio A)
-// ============================================================================
+
 function montarTextoCardapio() {
   let textoCardapio = `=== CARDÁPIO ${nomeLanchonete.toUpperCase()} ===\n\n`;
 
@@ -122,6 +151,12 @@ function criarPedidoCliente() {
 
   return pedido;
 }
+function cadastrarvariospedidos(){
+    let registraroutropedido=true;
+    while(registraroutropedido){
+        let novopedido=criarpedidocliente();
+    }
+}
 // ============================================================================
 // 5. PROCESSAMENTO E NOTA FISCAL (RF04.3, RF04.4, RF04.5, Desafio C)
 // ============================================================================
@@ -156,6 +191,7 @@ Cliente:   ${pedido.cliente}
 ITENS:
 ${linhasDosItens}------------------------------
 Subtotal:          ${formatarMoeda(subtotalPedido)}
+Desconto:          ${formatarMoeda(desconto)}
 Taxa de Embalagem: ${formatarMoeda(taxaEmbalagem)}
 VALOR TOTAL:       ${formatarMoeda(totalFinal)}
 ==============================`;
