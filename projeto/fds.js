@@ -1,9 +1,7 @@
 const nomeLanchonete = "LancheTech";
 let catalogoProdutos = [];
-let listaDePedidos=[];
-function formatarMoeda(valor) {
-  return `R$ ${valor.toFixed(2)}`;
-}
+let listaDePedidos=[]
+const formatarMoeda = valor => `R$${valor}`;
 
 
 function buscarProdutoPorId(idProduto) {
@@ -202,15 +200,21 @@ VALOR TOTAL:       ${formatarMoeda(totalFinal)}
 // ============================================================================
 // 6. PROCESSAR VÁRIOS PEDIDOS (Desafio D - Repetições Aninhadas)
 // ============================================================================
-function processarVariosPedidos(listaDePedidos) {
-  console.log("\n=== PROCESSAMENTO DE TODOS OS PEDIDOS DO DIA ===");
+const processarVariosPedidos = (pedido,catalogo) =>{
+  alert(`\nprocessando${pedido.length} pedido(s)...`)
+  for (let pedido of pedidos){
+    let textoresumo=gerarresumopedido(pedido,catalogo, taxaEmbalagem)
+    alert(textoresumo);
+
+  }
+}
 
   // Repetição EXTERNA: percorre a fila de pedidos
   for (let pedido of listaDePedidos) {
     // Repetição INTERNA: executada dentro da função emitirNotaFiscal
     emitirNotaFiscal(pedido);
   }
-}
+
 // ============================================================================
 // EXECUÇÃO DO FLUXO PRINCIPAL
 // ============================================================================
