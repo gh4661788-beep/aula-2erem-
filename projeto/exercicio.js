@@ -1,4 +1,4 @@
-const { alunos } = require("./exercicio8");
+ const { alunos } = require("./exercicio8");
 
 let notas =[]
 for (let i =0;i<4,i++;){
@@ -26,3 +26,4 @@ return soma/notas.length;
     console.log("notas",notas)
     console.log("media",media)
     console.log("situação",situacao)
+
